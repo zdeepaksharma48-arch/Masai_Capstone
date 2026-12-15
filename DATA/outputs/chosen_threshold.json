@@ -1,0 +1,6 @@
+{
+  "threshold": 0.45,
+  "net_value_inr": 27219.999999999993,
+  "f1_optimal_threshold": 0.45,
+  "net_value_at_f1_optimal_inr": 27219.999999999993
+}
