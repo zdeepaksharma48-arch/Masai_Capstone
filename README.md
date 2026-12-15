@@ -223,16 +223,16 @@ than expected churn.
 
 | alternatives compared | measured numbers and file | choice | what it costs |
 |---|---|---|---|
-| Global mean vs global median vs plan median | Plan median MAE 50.25 vs 194.38/187.15; `outputs/imputation_experiment.csv` | Plan median | Less accurate in materially different plan distributions |
-| SQLite vs pandas vs DuckDB | SQL q07 0.00572 s, pandas 0.00101 s, DuckDB 0.02112 s; `outputs/engine_comparison.csv` | DuckDB for large analytics | Startup and local small-data overhead |
-| 40 vs 160-ticket study | Type I 6.85%/5.55%; power 26%/89.15%; `outputs/error_rates.csv` | 160-ticket study | Higher review cost |
-| 1.0-IQR vs 1.5-IQR vs 3-IQR | 254/160/34 flagged; `outputs/outliers.csv` | 1.5-IQR | 160 reviews and some false alarms |
-| Logistic vs KNN/trees/forests/boosting | Logistic AUC 0.878; best forests 0.851; `outputs/model_comparison.csv` | Logistic | Less flexible and may miss nonlinear effects |
-| None vs class weight vs SMOTE | Accuracy 0.885/0.791/0.793; recall 0.348/0.758/0.742; `outputs/imbalance_comparison.csv` | Class weight | More false positives and lower accuracy |
-| F1 threshold vs net-value threshold | 0.25/0.30 vs 0.30; about 460 INR difference; `outputs/threshold_table.csv` | 0.30 for net value | About 460 INR less at F1 threshold |
-| 1 vs 2 vs 3 extraction attempts | 230/293/293 accepted; calls 1.000/1.2333/1.2567; `outputs/extraction_tradeoff.csv` | 2 attempts | Extra calls and prompt text after the second; third adds no value |
-| Article/window, k=1/3, thresholds 0.15-0.40 | Zero-wrong article k=3 at 0.30; 19 correct; `outputs/retrieval_eval.csv` | Article k=3 threshold 0.30 | Gives up two answers versus 0.15 and may over-refuse |
-| Urgency-only vs risk-aware queue | 0.12 vs 0.6087 churn rate; 4.39 lift; `outputs/queue_evaluation.json` | Risk-aware | Pushes down Low-risk tickets even if urgent |
+| Global mean vs global median vs plan median | Plan median MAE 50.25 vs 194.38/187.15;  | Plan median | Less accurate in materially different plan distributions |
+| SQLite vs pandas vs DuckDB | SQL q07 0.00572 s, pandas 0.00101 s, DuckDB 0.02112 s;  | DuckDB for large analytics | Startup and local small-data overhead |
+| 40 vs 160-ticket study | Type I 6.85%/5.55%; power 26%/89.15%;  | 160-ticket study | Higher review cost |
+| 1.0-IQR vs 1.5-IQR vs 3-IQR | 254/160/34 flagged;  | 1.5-IQR | 160 reviews and some false alarms |
+| Logistic vs KNN/trees/forests/boosting | Logistic AUC 0.878; best forests 0.851;  | Logistic | Less flexible and may miss nonlinear effects |
+| None vs class weight vs SMOTE | Accuracy 0.885/0.791/0.793; recall 0.348/0.758/0.742;  | Class weight | More false positives and lower accuracy |
+| F1 threshold vs net-value threshold | 0.25/0.30 vs 0.30; about 460 INR difference;  | 0.30 for net value | About 460 INR less at F1 threshold |
+| 1 vs 2 vs 3 extraction attempts | 230/293/293 accepted; calls 1.000/1.2333/1.2567;  | 2 attempts | Extra calls and prompt text after the second; third adds no value |
+| Article/window, k=1/3, thresholds 0.15-0.40 | Zero-wrong article k=3 at 0.30; 19 correct;  | Article k=3 threshold 0.30 | Gives up two answers versus 0.15 and may over-refuse |
+| Urgency-only vs risk-aware queue | 0.12 vs 0.6087 churn rate; 4.39 lift;  | Risk-aware | Pushes down Low-risk tickets even if urgent |
 
 ## Decision memo
 
