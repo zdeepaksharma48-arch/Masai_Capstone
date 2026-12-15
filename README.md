@@ -161,16 +161,16 @@ article first for 9 of 30 answerable questions.
 `retention_offer_declined` is a post-outcome retention action and
 `cancellation_reason` is populated by churned subscribers, so both leak future
 or known outcome information relative to prediction time. The single-feature
-AUC scan found values of 0.923 and 1.000 in `outputs/leakage_scan.csv`, while
+AUC scan found values of 0.923 and 1.000 in , while
 the leakage model reached test AUC 1.000 in
-`outputs/leakage_model_comparison.csv`. A production data-completeness and
+. A production data-completeness and
 feature-timestamp check should reject columns whose values are created only
 after the prediction cutoff.
 
 ### D-2. Model trade-off
 
 The logistic-regression model was the strongest stable choice: it had cross-
-validated AUC 0.878 and train accuracy 0.902 in `outputs/model_comparison.csv`.
+validated AUC 0.878 and train accuracy 0.902 .
 I rejected KNN because its AUC was lower and it depends on expensive neighbour
 search, and I rejected unlimited-depth trees/large forests because their
 train accuracies reached 1.000 while CV accuracy stayed near or below 0.90,
@@ -181,7 +181,7 @@ baseline.
 ### D-3. Imbalance trade-off
 
 For a retention call list, I would use class-weighted logistic regression:
-`outputs/imbalance_comparison.csv` shows recall 0.758 versus 0.348 for no
+ shows recall 0.758 versus 0.348 for no
 correction, with F1 0.500 versus 0.455. The choice lowers accuracy from 0.885
 to 0.791 and increases the number of non-churners contacted.
 
@@ -190,8 +190,8 @@ to 0.791 and increases the number of non-churners contacted.
 The net-value threshold is 0.30, worth 27,160 INR on the test set. The F1-
 optimal threshold is 0.25 or 0.30, and 0.25 yields 26,700 INR, so the F1
 choice loses about 460 INR compared with the net-value choice. Both values are
-recorded in `outputs/chosen_threshold.json` and the full table is in
-`outputs/threshold_table.csv`. If the contact cost doubles to 1,000 INR, the
+recorded in  and the full table is in
+. If the contact cost doubles to 1,000 INR, the
 net-value maximum moves to 0.70, where it reaches 8,880 INR on the same test
 grid.
 
@@ -211,8 +211,7 @@ not causation or a guaranteed business effect.
 ### E-4. Priority queue
 
 The risk-aware queue reaches a churn rate of about 0.6087 on 23 distinct
-subscribers and a lift of about 4.39 over the 0.1386 base rate, according to
-`outputs/queue_evaluation.json`. It is more targeted than urgency-only ordering,
+subscribers and a lift of about 4.39 over the 0.1386 base rate. It is more targeted than urgency-only ordering,
 which has a 0.12 churn rate and pushes down 17 urgency-only tickets belonging
 to subscribers in the Low risk band. The risk-aware queue should be used when
 retention capacity is limited and costly; urgency-only ordering is preferable
