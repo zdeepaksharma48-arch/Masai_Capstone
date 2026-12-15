@@ -1,6 +1,0 @@
-test_id,description,statistic,df,p_value,decision
-T1,Closed-ticket mean resolution time differs from 24 hours,7.304176284104493,3491,3.4391931805542524e-13,reject_H0
-T2,Weekday and weekend closed-ticket mean resolution times differ,-1.3413185632874682,3490,0.17990432259572067,fail_to_reject_H0
-T3,Agent mean hours before training differ from hours after training,4.818961631162931,29,4.194968268798847e-05,reject_H0
-T4,Mean closed-ticket resolution time differs across metro cities,12.381246932660213,3,4.9639262232253783e-08,reject_H0
-T5,Ticket channel mix depends on metro city,42.39083903174848,6,1.53930138850566e-07,reject_H0
