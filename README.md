@@ -161,16 +161,16 @@ article first for 9 of 30 answerable questions.
 `retention_offer_declined` is a post-outcome retention action and
 `cancellation_reason` is populated by churned subscribers, so both leak future
 or known outcome information relative to prediction time. The single-feature
-AUC scan found values of 0.923 and 1.000 in , while
+AUC scan found values of 0.923 and 1.000 in `outputs/leakage_scan.csv`, while
 the leakage model reached test AUC 1.000 in
-. A production data-completeness and
+`outputs/leakage_model_comparison.csv`. A production data-completeness and
 feature-timestamp check should reject columns whose values are created only
 after the prediction cutoff.
 
 ### D-2. Model trade-off
 
 The logistic-regression model was the strongest stable choice: it had cross-
-validated AUC 0.878 and train accuracy 0.902 .
+validated AUC 0.878 and train accuracy 0.902 in `outputs/model_comparison.csv`.
 I rejected KNN because its AUC was lower and it depends on expensive neighbour
 search, and I rejected unlimited-depth trees/large forests because their
 train accuracies reached 1.000 while CV accuracy stayed near or below 0.90,
@@ -181,7 +181,7 @@ baseline.
 ### D-3. Imbalance trade-off
 
 For a retention call list, I would use class-weighted logistic regression:
- shows recall 0.758 versus 0.348 for no
+`outputs/imbalance_comparison.csv` shows recall 0.758 versus 0.348 for no
 correction, with F1 0.500 versus 0.455. The choice lowers accuracy from 0.885
 to 0.791 and increases the number of non-churners contacted.
 
@@ -190,8 +190,8 @@ to 0.791 and increases the number of non-churners contacted.
 The net-value threshold is 0.30, worth 27,160 INR on the test set. The F1-
 optimal threshold is 0.25 or 0.30, and 0.25 yields 26,700 INR, so the F1
 choice loses about 460 INR compared with the net-value choice. Both values are
-recorded in  and the full table is in
-. If the contact cost doubles to 1,000 INR, the
+recorded in `outputs/chosen_threshold.json` and the full table is in
+`outputs/threshold_table.csv`. If the contact cost doubles to 1,000 INR, the
 net-value maximum moves to 0.70, where it reaches 8,880 INR on the same test
 grid.
 
@@ -211,7 +211,8 @@ not causation or a guaranteed business effect.
 ### E-4. Priority queue
 
 The risk-aware queue reaches a churn rate of about 0.6087 on 23 distinct
-subscribers and a lift of about 4.39 over the 0.1386 base rate. It is more targeted than urgency-only ordering,
+subscribers and a lift of about 4.39 over the 0.1386 base rate, according to
+`outputs/queue_evaluation.json`. It is more targeted than urgency-only ordering,
 which has a 0.12 churn rate and pushes down 17 urgency-only tickets belonging
 to subscribers in the Low risk band. The risk-aware queue should be used when
 retention capacity is limited and costly; urgency-only ordering is preferable
@@ -222,16 +223,16 @@ than expected churn.
 
 | alternatives compared | measured numbers and file | choice | what it costs |
 |---|---|---|---|
-| Global mean vs global median vs plan median | Plan median MAE 50.25 vs 194.38/187.15;  | Plan median | Less accurate in materially different plan distributions |
-| SQLite vs pandas vs DuckDB | SQL q07 0.00572 s, pandas 0.00101 s, DuckDB 0.02112 s;  | DuckDB for large analytics | Startup and local small-data overhead |
-| 40 vs 160-ticket study | Type I 6.85%/5.55%; power 26%/89.15%;  | 160-ticket study | Higher review cost |
-| 1.0-IQR vs 1.5-IQR vs 3-IQR | 254/160/34 flagged;  | 1.5-IQR | 160 reviews and some false alarms |
-| Logistic vs KNN/trees/forests/boosting | Logistic AUC 0.878; best forests 0.851;  | Logistic | Less flexible and may miss nonlinear effects |
-| None vs class weight vs SMOTE | Accuracy 0.885/0.791/0.793; recall 0.348/0.758/0.742;  | Class weight | More false positives and lower accuracy |
-| F1 threshold vs net-value threshold | 0.25/0.30 vs 0.30; about 460 INR difference;  | 0.30 for net value | About 460 INR less at F1 threshold |
-| 1 vs 2 vs 3 extraction attempts | 230/293/293 accepted; calls 1.000/1.2333/1.2567;  | 2 attempts | Extra calls and prompt text after the second; third adds no value |
-| Article/window, k=1/3, thresholds 0.15-0.40 | Zero-wrong article k=3 at 0.30; 19 correct;  | Article k=3 threshold 0.30 | Gives up two answers versus 0.15 and may over-refuse |
-| Urgency-only vs risk-aware queue | 0.12 vs 0.6087 churn rate; 4.39 lift;  | Risk-aware | Pushes down Low-risk tickets even if urgent |
+| Global mean vs global median vs plan median | Plan median MAE 50.25 vs 194.38/187.15; `outputs/imputation_experiment.csv` | Plan median | Less accurate in materially different plan distributions |
+| SQLite vs pandas vs DuckDB | SQL q07 0.00572 s, pandas 0.00101 s, DuckDB 0.02112 s; `outputs/engine_comparison.csv` | DuckDB for large analytics | Startup and local small-data overhead |
+| 40 vs 160-ticket study | Type I 6.85%/5.55%; power 26%/89.15%; `outputs/error_rates.csv` | 160-ticket study | Higher review cost |
+| 1.0-IQR vs 1.5-IQR vs 3-IQR | 254/160/34 flagged; `outputs/outliers.csv` | 1.5-IQR | 160 reviews and some false alarms |
+| Logistic vs KNN/trees/forests/boosting | Logistic AUC 0.878; best forests 0.851; `outputs/model_comparison.csv` | Logistic | Less flexible and may miss nonlinear effects |
+| None vs class weight vs SMOTE | Accuracy 0.885/0.791/0.793; recall 0.348/0.758/0.742; `outputs/imbalance_comparison.csv` | Class weight | More false positives and lower accuracy |
+| F1 threshold vs net-value threshold | 0.25/0.30 vs 0.30; about 460 INR difference; `outputs/threshold_table.csv` | 0.30 for net value | About 460 INR less at F1 threshold |
+| 1 vs 2 vs 3 extraction attempts | 230/293/293 accepted; calls 1.000/1.2333/1.2567; `outputs/extraction_tradeoff.csv` | 2 attempts | Extra calls and prompt text after the second; third adds no value |
+| Article/window, k=1/3, thresholds 0.15-0.40 | Zero-wrong article k=3 at 0.30; 19 correct; `outputs/retrieval_eval.csv` | Article k=3 threshold 0.30 | Gives up two answers versus 0.15 and may over-refuse |
+| Urgency-only vs risk-aware queue | 0.12 vs 0.6087 churn rate; 4.39 lift; `outputs/queue_evaluation.json` | Risk-aware | Pushes down Low-risk tickets even if urgent |
 
 ## Decision memo
 
@@ -249,3 +250,4 @@ so extraction and retrieval do not measure real model capability; and (3) churn
 scores are predictive associations, not causal effects. Capacity limits, false
 contact costs, prompt-injection attacks, and changing subscriber behaviour
 should be monitored before operational launch.
+
