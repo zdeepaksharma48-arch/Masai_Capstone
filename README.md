@@ -1,5 +1,33 @@
 # Masai_Capstone
 Capstone Project
+
+# Care and Retention Data Pipeline
+
+## How to run
+
+Run all commands from the repository root, in this order:
+
+```powershell
+py -3.13 -m pip install -r requirements.txt
+py -3.13 generate_data.py
+py -3.13 part_a_ingest.py
+py -3.13 part_a_clean.py
+py -3.13 build_db.py
+py -3.13 run_queries.py
+py -3.13 part_b_reconcile.py
+py -3.13 part_c_stats.py
+py -3.13 -m pytest -q tests/test_charts.py
+py -3.13 part_d_model.py
+py -3.13 part_e_extract.py
+py -3.13 rag.py
+py -3.13 guards.py
+py -3.13 -m pytest -q tests/test_app.py
+py -3.13 part_e_queue.py
+```
+
+Set `CARE_API_TOKEN` only when running against a real API. The offline
+pipeline uses the public `demo-key` stand-in by default.
+
 ## README answers for Part A
 
 ### A-1. Audit findings that would distort a churn model
